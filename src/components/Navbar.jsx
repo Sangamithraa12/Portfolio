@@ -12,7 +12,15 @@ export default function Navbar() {
       setScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    
+    // Close mobile menu on hash change
+    const handleHashChange = () => setIsOpen(false);
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
   }, []);
 
   const navLinks = [
@@ -65,10 +73,11 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button 
-            className="md:hidden text-slate-300 hover:text-white focus:outline-none"
+            className="md:hidden p-2 -mr-2 text-slate-300 hover:text-white focus:outline-none transition-transform active:scale-90"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </div>
@@ -87,8 +96,8 @@ export default function Navbar() {
                 <a 
                   key={link.name} 
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-base font-medium text-slate-300 hover:text-white py-2 block"
+                  onClick={() => setTimeout(() => setIsOpen(false), 100)}
+                  className="text-lg font-medium text-slate-300 hover:text-white active:text-indigo-400 py-4 block border-b border-white/5 transition-colors"
                 >
                   {link.name}
                 </a>
