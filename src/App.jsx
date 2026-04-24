@@ -8,7 +8,7 @@ import Contact from "./components/Contact";
 
 function App() {
   return (
-    <div className="relative min-h-screen bg-slate-950 overflow-hidden font-sans text-slate-300">
+    <div className="relative min-h-screen bg-slate-950 overflow-x-hidden font-sans text-slate-300">
       {/* Background Orbs for Premium feel */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
